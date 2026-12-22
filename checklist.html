@@ -1,9 +1,517 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Car Maintenance Checklist | RoadReady</title><meta name="description" content="An interactive weekly, monthly and service car maintenance checklist for everyday drivers."><link rel="icon" href="assets/logo.svg"><link rel="stylesheet" href="style.css"></head><body><div class="topbar"><div class="container"><span>Practical car care for everyday drivers</span><span>WASH SMART · MAINTAIN WELL · DRIVE CONFIDENTLY</span></div></div>
-<header class="nav"><div class="container"><div class="nav-inner"><a class="brand" href="index.html"><img src="assets/logo.svg" alt="">RoadReady <span style="color:#6e8f50">Car Care</span></a><nav class="navlinks"><a class="" href="index.html">Home</a><a class="" href="how-to-wash-car.html">Car Washing</a><a class="" href="car-maintenance.html">Maintenance</a><a href="checklist.html">Checklist</a></nav><a class="nav-cta" href="checklist.html">Get checklist ↗</a><button class="menu-toggle" aria-label="Open menu" onclick="document.querySelector('.mobile-menu').classList.toggle('open')">☰</button></div><div class="mobile-menu"><a href="index.html">Home</a><a href="how-to-wash-car.html">Car Washing</a><a href="car-maintenance.html">Maintenance</a><a href="checklist.html">Checklist</a></div></div></header><section class="page-hero"><div class="container"><div class="breadcrumbs"><a href="index.html">Home</a> / Checklist</div><div class="eyebrow">Your practical car-care tool</div><h1>Stay on top of the little things.</h1><p>Tick off routine checks as you complete them. Use this as a reminder alongside your vehicle's official service schedule.</p></div></section>
-<main class="container section"><div class="section-head"><div><div class="kicker">Maintenance tracker</div><h2>Your car-care checklist</h2></div><p id="progress-label">0 of 17 checks completed</p></div><div class="progress"><span id="progress-bar"></span></div>
-<div class="cards" style="grid-template-columns:repeat(2,1fr)">
-<div class="card"><div class="card-body"><span class="tag">Weekly / before a long journey</span><h3>Quick walk-around</h3><div class="checklist" data-group="weekly"><label><input type="checkbox"> Check for visible tyre damage</label><label><input type="checkbox"> Check engine oil and coolant when appropriate</label><label><input type="checkbox"> Test headlights and indicators</label><label><input type="checkbox"> Check windscreen visibility and wipers</label><label><input type="checkbox"> Look for unusual fluid leaks</label><label><input type="checkbox"> Notice unusual noises or warning lights</label></div></div></div>
-<div class="card"><div class="card-body"><span class="tag">Monthly</span><h3>Regular checks</h3><div class="checklist" data-group="monthly"><label><input type="checkbox"> Check tyre pressure, including the spare</label><label><input type="checkbox"> Inspect tyre tread and sidewalls</label><label><input type="checkbox"> Check battery terminals for visible corrosion</label><label><input type="checkbox"> Inspect wiper blades</label><label><input type="checkbox"> Check lights and horn</label></div></div></div>
-<div class="card"><div class="card-body"><span class="tag">At scheduled servicing</span><h3>Workshop checks</h3><div class="checklist" data-group="service"><label><input type="checkbox"> Follow engine oil and filter schedule</label><label><input type="checkbox"> Inspect brakes and suspension</label><label><input type="checkbox"> Check air and cabin filters</label><label><input type="checkbox"> Review fluid condition and intervals</label><label><input type="checkbox"> Check battery and charging system</label><label><input type="checkbox"> Keep a record of completed work</label></div></div></div>
-<div class="card"><div class="card-body"><span class="tag">Helpful reminder</span><h3>Before you finish</h3><p>Use your owner's manual for the correct specifications and intervals. Do not attempt repairs beyond your skills. If you notice a serious warning sign, stop safely and seek professional help.</p><button class="btn btn-dark" id="reset-checklist" type="button">Reset all checks ↺</button></div></div></div>
-<p class="notice" style="margin-top:20px">Checklist progress is kept only in this browser using local storage. This is a reminder tool, not a substitute for professional inspection or the manufacturer's service schedule.</p></main><footer class="footer"><div class="container"><div class="footer-grid"><div><a class="brand" href="index.html"><img src="assets/logo.svg" alt="">RoadReady Car Care</a><p style="max-width:340px;margin-top:18px">Straightforward washing and maintenance guides to help you care for your car with confidence.</p></div><div><h4>Explore</h4><div class="footer-links"><a href="how-to-wash-car.html">How to wash a car</a><a href="car-maintenance.html">Beginner maintenance guide</a><a href="checklist.html">Maintenance checklist</a></div></div><div><h4>Useful resources</h4><div class="footer-links"><a href="assets/docs/how-to-wash-a-car.docx" download>Download washing guide (.docx)</a><a href="assets/docs/car-maintenance-guide.docx" download>Download maintenance guide (.docx)</a></div></div></div><div class="copyright">© 2026 RoadReady Car Care · Educational information only. Always follow your vehicle owner's manual.</div></div></footer><script src="script.js"></script></body></html>
+
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <title>Car Maintenance Checklist: Free Interactive Tracker | RoadReady</title>
+
+  <meta name="description" content="Use this free interactive car maintenance checklist to track weekly checks, monthly tyre and battery inspections, and scheduled vehicle servicing.">
+
+  <meta name="robots" content="index, follow">
+
+  <link rel="canonical" href="https://avsp3406.github.io/roadready-car-care/checklist.html">
+
+  <link rel="icon" href="assets/logo.svg">
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="topbar">
+  <div class="container">
+    <span>Practical car care for everyday drivers</span>
+    <span>WASH SMART · MAINTAIN WELL · DRIVE CONFIDENTLY</span>
+  </div>
+</div>
+
+<header class="nav">
+  <div class="container">
+
+    <div class="nav-inner">
+
+      <a class="brand" href="index.html">
+        <img src="assets/logo.svg" alt="RoadReady Car Care logo">
+        RoadReady <span style="color:#6e8f50">Car Care</span>
+      </a>
+
+      <nav class="navlinks" aria-label="Main navigation">
+        <a href="index.html">Home</a>
+        <a href="how-to-wash-car.html">Car Washing</a>
+        <a href="car-maintenance.html">Maintenance</a>
+        <a class="active" href="checklist.html" aria-current="page">Checklist</a>
+      </nav>
+
+      <a class="nav-cta" href="#checklist">Get checklist ↗</a>
+
+      <button
+        class="menu-toggle"
+        type="button"
+        aria-label="Open menu"
+        aria-expanded="false"
+        aria-controls="mobile-menu"
+        onclick="const menu=document.getElementById('mobile-menu');menu.classList.toggle('open');this.setAttribute('aria-expanded',menu.classList.contains('open'));">
+        ☰
+      </button>
+
+    </div>
+
+    <div class="mobile-menu" id="mobile-menu">
+      <a href="index.html">Home</a>
+      <a href="how-to-wash-car.html">Car Washing</a>
+      <a href="car-maintenance.html">Maintenance</a>
+      <a href="checklist.html">Checklist</a>
+    </div>
+
+  </div>
+</header>
+
+<section class="page-hero">
+
+  <div class="container">
+
+    <div class="breadcrumbs">
+      <a href="index.html">Home</a> / Checklist
+    </div>
+
+    <div class="eyebrow">Your practical car-care tool</div>
+
+    <h1>Stay on Top of the Little Things</h1>
+
+    <p>
+      Tick off routine checks as you complete them. Use this
+      interactive car maintenance checklist as a reminder alongside
+      your vehicle's official service schedule.
+    </p>
+
+  </div>
+
+</section>
+
+<main class="container section" id="checklist">
+
+  <div class="section-head">
+
+    <div>
+      <div class="kicker">Maintenance tracker</div>
+      <h2>Your Car-Care Checklist</h2>
+    </div>
+
+    <p id="progress-label" aria-live="polite">
+      0 of 17 checks completed
+    </p>
+
+  </div>
+
+  <div
+    class="progress"
+    role="progressbar"
+    aria-label="Checklist completion"
+    aria-valuemin="0"
+    aria-valuemax="17"
+    aria-valuenow="0"
+    id="progress">
+
+    <span id="progress-bar"></span>
+
+  </div>
+
+  <div class="cards" style="grid-template-columns:repeat(2,1fr)">
+
+    <!-- WEEKLY CHECKS -->
+
+    <div class="card">
+
+      <div class="card-body">
+
+        <span class="tag">Weekly / before a long journey</span>
+
+        <h3>Quick Walk-Around</h3>
+
+        <div class="checklist" data-group="weekly">
+
+          <label>
+            <input type="checkbox" data-id="weekly-1">
+            Check for visible tyre damage
+          </label>
+
+          <label>
+            <input type="checkbox" data-id="weekly-2">
+            Check engine oil and coolant when appropriate
+          </label>
+
+          <label>
+            <input type="checkbox" data-id="weekly-3">
+            Test headlights and indicators
+          </label>
+
+          <label>
+            <input type="checkbox" data-id="weekly-4">
+            Check windscreen visibility and wipers
+          </label>
+
+          <label>
+            <input type="checkbox" data-id="weekly-5">
+            Look for unusual fluid leaks
+          </label>
+
+          <label>
+            <input type="checkbox" data-id="weekly-6">
+            Notice unusual noises or warning lights
+          </label>
+
+        </div>
+
+      </div>
+
+    </div>
+
+    <!-- MONTHLY CHECKS -->
+
+    <div class="card">
+
+      <div class="card-body">
+
+        <span class="tag">Monthly</span>
+
+        <h3>Regular Checks</h3>
+
+        <div class="checklist" data-group="monthly">
+
+          <label>
+            <input type="checkbox" data-id="monthly-1">
+            Check tyre pressure, including the spare
+          </label>
+
+          <label>
+            <input type="checkbox" data-id="monthly-2">
+            Inspect tyre tread and sidewalls
+          </label>
+
+          <label>
+            <input type="checkbox" data-id="monthly-3">
+            Check battery terminals for visible corrosion
+          </label>
+
+          <label>
+            <input type="checkbox" data-id="monthly-4">
+            Inspect wiper blades
+          </label>
+
+          <label>
+            <input type="checkbox" data-id="monthly-5">
+            Check lights and horn
+          </label>
+
+        </div>
+
+      </div>
+
+    </div>
+
+    <!-- SERVICE CHECKS -->
+
+    <div class="card">
+
+      <div class="card-body">
+
+        <span class="tag">At scheduled servicing</span>
+
+        <h3>Workshop Checks</h3>
+
+        <div class="checklist" data-group="service">
+
+          <label>
+            <input type="checkbox" data-id="service-1">
+            Follow engine oil and filter schedule
+          </label>
+
+          <label>
+            <input type="checkbox" data-id="service-2">
+            Inspect brakes and suspension
+          </label>
+
+          <label>
+            <input type="checkbox" data-id="service-3">
+            Check air and cabin filters
+          </label>
+
+          <label>
+            <input type="checkbox" data-id="service-4">
+            Review fluid condition and intervals
+          </label>
+
+          <label>
+            <input type="checkbox" data-id="service-5">
+            Check battery and charging system
+          </label>
+
+          <label>
+            <input type="checkbox" data-id="service-6">
+            Keep a record of completed work
+          </label>
+
+        </div>
+
+      </div>
+
+    </div>
+
+    <!-- REMINDERS -->
+
+    <div class="card">
+
+      <div class="card-body">
+
+        <span class="tag">Helpful reminder</span>
+
+        <h3>Before You Finish</h3>
+
+        <p>
+          Use your owner's manual for the correct specifications
+          and intervals. Do not attempt repairs beyond your skills.
+          If you notice a serious warning sign, stop safely and
+          seek professional help.
+        </p>
+
+        <button
+          class="btn btn-dark"
+          id="reset-checklist"
+          type="button">
+          Reset All Checks ↺
+        </button>
+
+      </div>
+
+    </div>
+
+  </div>
+
+  <p class="notice" style="margin-top:20px">
+    Checklist progress is kept only in this browser using local
+    storage. This is a reminder tool, not a substitute for
+    professional inspection or the manufacturer's service schedule.
+  </p>
+
+  <div class="download-row">
+
+    <a class="btn btn-outline" href="car-maintenance.html">
+      Read the Beginner Maintenance Guide →
+    </a>
+
+    <a class="btn btn-outline" href="how-to-wash-car.html">
+      Read the Car Washing Guide →
+    </a>
+
+  </div>
+
+</main>
+
+<footer class="footer">
+
+  <div class="container">
+
+    <div class="footer-grid">
+
+      <div>
+
+        <a class="brand" href="index.html">
+          <img src="assets/logo.svg" alt="RoadReady Car Care logo">
+          RoadReady Car Care
+        </a>
+
+        <p style="max-width:340px;margin-top:18px">
+          Straightforward washing and maintenance guides to help
+          you care for your car with confidence.
+        </p>
+
+      </div>
+
+      <div>
+
+        <h4>Explore</h4>
+
+        <div class="footer-links">
+          <a href="how-to-wash-car.html">How to wash a car</a>
+          <a href="car-maintenance.html">Beginner maintenance guide</a>
+          <a href="checklist.html">Maintenance checklist</a>
+        </div>
+
+      </div>
+
+      <div>
+
+        <h4>Useful Resources</h4>
+
+        <div class="footer-links">
+
+          <a href="assets/docs/how-to-wash-a-car.docx" download>
+            Download washing guide (.docx)
+          </a>
+
+          <a href="assets/docs/car-maintenance-guide.docx" download>
+            Download maintenance guide (.docx)
+          </a>
+
+        </div>
+
+      </div>
+
+    </div>
+
+    <div class="copyright">
+      © 2026 RoadReady Car Care · Educational information only.
+      Always follow your vehicle owner's manual.
+    </div>
+
+  </div>
+
+</footer>
+
+<script src="script.js"></script>
+
+<script>
+
+// Interactive checklist functionality
+
+document.addEventListener("DOMContentLoaded", function () {
+
+  const checkboxes = document.querySelectorAll(
+    '.checklist input[type="checkbox"]'
+  );
+
+  const progressLabel = document.getElementById("progress-label");
+  const progressBar = document.getElementById("progress-bar");
+  const progressContainer = document.getElementById("progress");
+  const resetButton = document.getElementById("reset-checklist");
+
+  const storageKey = "roadreadyChecklistProgress";
+
+  // Load previously saved progress
+
+  function loadProgress() {
+
+    let savedProgress = {};
+
+    try {
+      savedProgress = JSON.parse(
+        localStorage.getItem(storageKey) || "{}"
+      );
+    } catch (error) {
+      savedProgress = {};
+    }
+
+    checkboxes.forEach(function (checkbox) {
+
+      const id = checkbox.dataset.id;
+
+      checkbox.checked = savedProgress[id] === true;
+
+    });
+
+    updateProgress();
+
+  }
+
+  // Save progress in the browser
+
+  function saveProgress() {
+
+    const savedProgress = {};
+
+    checkboxes.forEach(function (checkbox) {
+
+      savedProgress[checkbox.dataset.id] = checkbox.checked;
+
+    });
+
+    try {
+      localStorage.setItem(
+        storageKey,
+        JSON.stringify(savedProgress)
+      );
+    } catch (error) {
+      console.warn("Could not save checklist progress.");
+    }
+
+  }
+
+  // Update progress display
+
+  function updateProgress() {
+
+    const total = checkboxes.length;
+
+    const completed = document.querySelectorAll(
+      '.checklist input[type="checkbox"]:checked'
+    ).length;
+
+    const percentage = total === 0
+      ? 0
+      : (completed / total) * 100;
+
+    progressLabel.textContent =
+      completed + " of " + total + " checks completed";
+
+    progressBar.style.width = percentage + "%";
+
+    progressContainer.setAttribute(
+      "aria-valuenow",
+      completed
+    );
+
+  }
+
+  // Listen for checkbox changes
+
+  checkboxes.forEach(function (checkbox) {
+
+    checkbox.addEventListener("change", function () {
+
+      saveProgress();
+      updateProgress();
+
+    });
+
+  });
+
+  // Reset all checklist items
+
+  resetButton.addEventListener("click", function () {
+
+    const confirmed = confirm(
+      "Are you sure you want to reset all completed checks?"
+    );
+
+    if (!confirmed) {
+      return;
+    }
+
+    checkboxes.forEach(function (checkbox) {
+
+      checkbox.checked = false;
+
+    });
+
+    try {
+      localStorage.removeItem(storageKey);
+    } catch (error) {
+      console.warn("Could not clear saved checklist progress.");
+    }
+
+    updateProgress();
+
+  });
+
+  // Initialise checklist
+
+  loadProgress();
+
+});
+
+</script>
+
+</body>
+</html>
